@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>It's A Grand Life | Helping Grandparents Raising Grandchildren</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Overpass:wght@400;700&display=swap');
+        
+        /* --- BRAND SYSTEM STYLES (FROM STYLE GUIDE) --- */
+        :root {
+            --corporate-green: #96C930;
+            --soft-sage: #ECEED3;
+            --crisp-white: #FFFFFF;
+            --forest-charcoal: #1A230F;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Overpass', sans-serif;
+            color: var(--forest-charcoal);
+            background-color: var(--crisp-white);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+        }
+
+        /* --- GLOBAL COMPONENTS --- */
+        .btn-primary {
+            background-color: var(--corporate-green);
+            color: var(--crisp-white);
+            padding: 14px 28px;
+            font-weight: 700;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Overpass', sans-serif;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background-color 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary:hover {
+            background-color: #82B224;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- 1. GLOBAL HEADER --- */
+        .site-header {
+            background-color: var(--crisp-white);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+        }
+
+        .header-wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 22px;
+            text-decoration: none;
+            color: var(--forest-charcoal);
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--corporate-green);
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-link {
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--forest-charcoal);
+            text-decoration: none;
+            text-transform: uppercase;
+            padding-bottom: 4px;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            border-color: var(--corporate-green);
+        }
+
+        /* --- 2. HERO SECTION --- */
+        .hero-section {
+            margin-top: 80px;
+            padding: 60px 0;
+            background: linear-gradient(to right, #FAFBF8 50%, var(--soft-sage) 50%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-left h1 {
+            font-size: 44px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-left .subhead {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: #4A553D;
+        }
+
+        .video-box {
+            width: 100%;
+            max-width: 600px;         /* Locks the container at a maximum of 400px */
+            margin: 0 auto;           /* Optional: Centers the video box on your page */
+            background-color: #000;   /* Fills any letterbox space with a clean black background */
+            border-radius: 6px;       /* Optional: Matches modern UI styles with smooth corners */
+            overflow: hidden;
+        }
+
+        .video-box video {
+            width: 100%;
+            height: auto;             /* Maintains the native aspect ratio of your video file */
+            display: block;           /* Removes default inline spacing issues at the bottom */
+            object-fit: contain;      /* Guarantees the full video frame remains visible */
+        }
+
+        .video-overlay-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4) url('https://picsum.photos/id/1025/800/450') center/cover no-repeat;
+        }
+
+        .hero-right {
+            background-color: var(--crisp-white);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--corporate-green);
+        }
+
+        .hero-right h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .progress-container {
+            margin: 25px 0;
+        }
+
+        .progress-bar-bg {
+            background-color: #E6E8DF;
+            height: 16px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar-fill {
+            background-color: var(--corporate-green);
+            height: 100%;
+            width: 55%; /* Visual representation of progress */
+            border-radius: 8px;
+        }
+
+        .progress-stats {
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        /* --- 3. THE NEED SECTION --- */
+        .need-section {
+            padding: 80px 0;
+            background-color: var(--crisp-white);
+        }
+
+        .need-section h2 {
+            font-size: 34px;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 50px auto;
+            line-height: 1.3;
+        }
+
+        .need-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .stat-boxes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .stat-card {
+            background-color: #FAFBF8;
+            border: 1px solid #E6E8DF;
+            padding: 30px;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .stat-num {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--corporate-green);
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .need-right-card {
+            position: relative;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .logo-img {
+            width: 200px;
+            height: auto;
+            object-fit: cover;
+            display: block;
+            background-color: #ccc;
+            flex-shrink: 0;
+        }
+
+        .logo-header-row {
+            display: flex;
+            align-items: center;  /* Vertically centers the text with the middle of the logo */
+            gap: 20px;            /* Adds clean spacing between the logo and the text */
+            margin-bottom: 20px;  /* Pushes the paragraph text below down a bit */
+        }
+
+        .need-img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            display: block;
+            background-color: #ccc;
+        }
+
+        .quote-overlay {
+            background-color: var(--soft-sage);
+            padding: 25px;
+            font-size: 18px;
+            font-weight: 700;
+            text-align: center;
+            border-left: 5px solid var(--corporate-green);
+        }
+
+        /* --- 4. WHAT WE DO & PODCAST SECTION --- */
+        .what-we-do-section {
+            padding: 80px 0;
+            background-color: var(--soft-sage);
+        }
+
+        .what-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .what-left h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--corporate-green);
+            padding-left: 15px;
+        }
+
+        .what-left p {
+            font-size: 17px;
+            margin-bottom: 20px;
+        }
+
+        .podcast-card {
+            background-color: var(--crisp-white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .podcast-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .podcast-media-box {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #1A230F url('https://static.wixstatic.com/media/6138bf_ecafb3a3107b489788611d4d1fca0e3d~mv2.jpg') center/cover;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+
+        .podcast-toggles {
+            display: flex;
+            gap: 20px;
+        }
+
+        .podcast-link {
+            font-weight: 700;
+            color: var(--forest-charcoal);
+            text-decoration: none;
+            font-size: 15px;
+            border-bottom: 2px solid var(--corporate-green);
+            padding-bottom: 2px;
+        }
+
+        /* --- 5. TRUST SIGNALS & STORY --- */
+        .trust-section {
+            padding: 80px 0;
+            background-color: var(--crisp-white);
+        }
+
+        .trust-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .trust-list {
+            list-style: none;
+        }
+
+        .trust-item {
+            font-size: 18px;
+            font-weight: 700;
+            padding: 15px 0;
+            border-bottom: 1px solid #ECEED3;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .trust-item::before {
+            content: "✓";
+            color: var(--corporate-green);
+            font-size: 22px;
+        }
+
+        .story-block {
+            background-color: #FAFBF8;
+            border: 1px solid #ECEED3;
+            padding: 35px;
+            border-radius: 6px;
+        }
+
+        .story-block p {
+            font-size: 16px;
+            margin-bottom: 20px;
+            color: #4A553D;
+        }
+
+        .story-link {
+            font-weight: 700;
+            color: var(--forest-charcoal);
+            text-decoration: none;
+        }
+
+        /* --- 6. SECONDARY INTAKE --- */
+        .intake-bar {
+            background-color: #FAFBF8;
+            border-top: 1px solid #ECEED3;
+            border-bottom: 1px solid #ECEED3;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .intake-wrap {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .intake-text {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--forest-charcoal);
+            border: 2px solid var(--forest-charcoal);
+            padding: 10px 24px;
+            font-weight: 700;
+            border-radius: 4px;
+            text-transform: uppercase;
+            text-decoration: none;
+            letter-spacing: 1px;
+            font-size: 15px;
+        }
+
+        /* --- 7. FOOTER --- */
+        .site-footer {
+            background-color: var(--soft-sage);
+            padding: 60px 0 20px 0;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(26, 35, 15, 0.1);
+            padding-bottom: 4px;
+            margin-bottom: 40px;
+        }
+
+        .footer-top h3 {
+            font-size: 20px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .newsletter-input {
+            padding: 12px 20px;
+            border: 1px solid #C4C6B8;
+            border-radius: 4px;
+            width: 280px;
+            font-family: 'Overpass', sans-serif;
+            font-size: 15px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr 0.8fr 1.2fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-fund-box {
+            background-color: rgba(255,255,255,0.5);
+            padding: 20px;
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .footer-fund-box p {
+            font-size: 14px;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-links a {
+            color: var(--forest-charcoal);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .standing-line {
+            font-size: 14px;
+            color: #4A553D;
+            line-height: 1.8;
+            border-left: 3px solid var(--corporate-green);
+            padding-left: 15px;
+        }
+
+        .footer-base {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(26, 35, 15, 0.05);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            font-weight: 700;
+        }
+
+        .back-top {
+            color: var(--forest-charcoal);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 992px) {
+            .hero-grid, .need-grid, .what-grid, .trust-grid, .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-section {
+                background: #FAFBF8;
+            }
+            .footer-top {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-wrap">
+            <a href="#" class="logo">IT'S A <span>GRAND LIFE</span></a>
+            <ul class="main-nav">
+                <li><a href="#" class="nav-link">Home</a></li>
+                <li><a href="#" class="nav-link">About</a></li>
+                <li><a href="#" class="nav-link">Success Stories</a></li>
+                <li><a href="#" class="nav-link">Media Center</a></li>
+                <li><a href="#" class="nav-link">Partners</a></li>
+                <li><a href="#" class="nav-link">Contact Us</a></li>
+            </ul>
+            <a href="#" class="btn-primary">Support a Family Today</a>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="container hero-grid">
+            <div class="hero-left">
+                <div class="logo-header-row">
+                    <img src="https://static.wixstatic.com/media/6138bf_f1a9b96ef8794e85adf4bcfe85eaea9b~mv2.png/v1/fill/w_198,h_168,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Grand%20Life%20logo.png" class="logo-img">
+                    <h1>Built by a grandfather to help grandparents raising grandchildren.</h1>
+                </div>
+                <p class="subhead">Millions of grandparents across the country are raising their grandchildren — stepping up when a child had nowhere else to turn. It's a Grand Life exists to make sure they don't do it alone.</p>
+                <div class="video-box">
+                    <video controls poster="thumbnail.jpg">
+                    <source src="https://video.wixstatic.com/video/6138bf_64c3fef806ce48259adf32a138eaf3dd/720p/mp4/file.mp4" type="video/mp4">
+                    <!--Optional fallback for older browsers-->
+                    Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+            <div class="hero-right">
+                <h3>The Grand Fund since 2023</h3>
+                <p>We provide direct financial assistance, expert resources, and community to grandparents raising grandchildren because every grandparent who steps up for a child deserves the support to see it through.</p>
+                <div class="progress-container">
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill"></div>
+                    </div>
+                    <div class="progress-stats">Over 125 families helped</div>
+                </div>
+                <a href="#" class="btn-primary" style="width: 100%;">Support a Family Today</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="need-section">
+        <div class="container">
+            <h2>2.3 million grandparents in the U.S. are raising their grandchildren.</h2>
+            <div class="need-grid">
+                <div class="stat-boxes">
+                    <div class="stat-card">
+                        <div class="stat-num">39%</div>
+                        <div class="stat-label">Have no parents in the home</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num">18%</div>
+                        <div class="stat-label">Live below the poverty line</div>
+                    </div>
+                </div>
+                <div class="need-right-card">
+                    <img src="https://static.wixstatic.com/media/6138bf_9c3ac966de4148ac858b12cb75883cbd~mv2.jpg" alt="Grandfamily Connection Portrait" class="need-img">
+                    <div class="quote-overlay">“They didn't plan for this chapter, but they said yes anyway.”</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="what-we-do-section">
+        <div class="container what-grid">
+            <div class="what-left">
+                <h2>Direct Financial Assistance. Real Impact.</h2>
+                <p>It's a Grand Life provides direct financial assistance — washers, school clothes, holiday meals, back-to-school supplies — to grandparents raising grandchildren in need.</p>
+                <p>We work with trusted nonprofit partners across the country to reach families where they are, vet every request, and make sure every dollar raised goes directly to the families who need it most.</p>
+            </div>
+            <div class="podcast-card">
+                <h3>🎙️ It’s A Grand Life Podcast</h3>
+                <div class="podcast-media-box"></div>
+                <div class="podcast-toggles">
+                    <a href="#" class="podcast-link">Listen to Audio Version →</a>
+                    <a href="#" class="podcast-link">Watch Video Version →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="trust-section">
+        <div class="container trust-grid">
+            <ul class="trust-list">
+                <li class="trust-item">Named Grandparent Organization of the Year 2025 by Generations United.</li>
+                <li class="trust-item">Founded in 2023.</li>
+                <li class="trust-item">Over 125 families helped.</li>
+                <li class="trust-item">Every dollar raised goes directly to families in need.</li>
+            </ul>
+            <div class="story-block">
+                <p>"Craig Nash founded It's a Grand Life after becoming his granddaughter's primary caregiver. He knew firsthand how isolating and overwhelming this role could be, and he knew he wasn't alone."</p>
+                <a href="#" class="story-link">Read Craig's full story →</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="intake-bar">
+        <div class="container intake-wrap">
+            <div class="intake-text">Are you a grandparent raising a grandchild? We may be able to help.</div>
+            <a href="#" class="btn-secondary">Get Support</a>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-top">
+                <h3>JOIN OUR COMMUNITY</h3>
+                <form class="newsletter-form" onsubmit="event.preventDefault();">
+                    <input type="email" class="newsletter-input" placeholder="Enter your email">
+                    <button type="submit" class="btn-primary" style="padding: 12px 24px;">Submit</button>
+                </form>
+            </div>
+            <div class="footer-grid">
+                <div class="footer-fund-box">
+                    <strong>Grand Fund</strong>
+                    <p>Make a difference! Please contribute to our Grand Fund that assists families in need.</p>
+                    <button class="btn-primary" style="padding: 8px 16px; font-size: 13px;">Donate</button>
+                </div>
+                <ul class="footer-links">
+                    <li><a href="#">Email Us</a></li>
+                    <li><a href="#">Find Us</a></li>
+                    <li><a href="#">News</a></li>
+                    <li><a href="#">Legal</a></li>
+                </ul>
+                <div class="standing-line">
+                    It's a Grand Life • Supporting grandparents raising grandchildren • Every dollar raised goes directly to families in need. • ItsAGrandLife.com
+                </div>
+            </div>
+            <div class="footer-base">
+                <div class="social-icons">
+                    <span>FB</span> <span>IG</span> <span>YT</span> <span>LN</span>
+                </div>
+                <div>IT'S A GRAND LIFE © 2026</div>
+                <a href="#" class="back-top">BACK TO THE TOP</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
