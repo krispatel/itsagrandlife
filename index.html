@@ -83,16 +83,16 @@
             width: 100%;
         }
 
-        .logo {
-            font-weight: 700;
-            font-size: 22px;
+        .header-logo-link {
+            display: flex;
+            align-items: center;
             text-decoration: none;
-            color: var(--forest-charcoal);
-            letter-spacing: -0.5px;
         }
 
-        .logo span {
-            color: var(--corporate-green);
+        .header-logo-img {
+            height: 60px; /* Constrained height to fit neatly inside the 80px header */
+            width: auto;
+            object-fit: contain;
         }
 
         .main-nav {
@@ -140,6 +140,16 @@
             font-size: 18px;
             margin-bottom: 30px;
             color: #4A553D;
+        }
+
+        .hero-main-img {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+            border-radius: 6px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            display: block;
         }
 
         .video-box {
@@ -488,6 +498,12 @@
             align-items: flex-start;
         }
 
+        .footer-logo-img {
+            width: 120px; /* Neatly fitted size for the sidebar widget box */
+            height: auto;
+            object-fit: contain;
+        }
+
         .footer-fund-box p {
             font-size: 14px;
         }
@@ -555,7 +571,9 @@
 
     <header class="site-header">
         <div class="container header-wrap">
-            <a href="#" class="logo">IT'S A <span>GRAND LIFE</span></a>
+            <a href="#" class="header-logo-link">
+                <img src="https://static.wixstatic.com/media/6138bf_f1a9b96ef8794e85adf4bcfe85eaea9b~mv2.png/v1/fill/w_198,h_168,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Grand%20Life%20logo.png" alt="It's A Grand Life Logo" class="header-logo-img">
+            </a>
             <ul class="main-nav">
                 <li><a href="#" class="nav-link">Home</a></li>
                 <li><a href="#" class="nav-link">About</a></li>
@@ -572,20 +590,20 @@
         <div class="container hero-grid">
             <div class="hero-left">
                 <div class="logo-header-row">
-                    <img src="https://static.wixstatic.com/media/6138bf_f1a9b96ef8794e85adf4bcfe85eaea9b~mv2.png/v1/fill/w_198,h_168,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Grand%20Life%20logo.png" class="logo-img">
+                    <!-- <img src="https://static.wixstatic.com/media/6138bf_f1a9b96ef8794e85adf4bcfe85eaea9b~mv2.png/v1/fill/w_198,h_168,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Grand%20Life%20logo.png" class="logo-img"> -->
                     <h1>Built by a grandfather to help grandparents raising grandchildren.</h1>
                 </div>
                 <p class="subhead">Millions of grandparents across the country are raising their grandchildren — stepping up when a child had nowhere else to turn. It's a Grand Life exists to make sure they don't do it alone.</p>
                 <div class="video-box">
-                    <video controls poster="thumbnail.jpg">
+                    <video controls poster="https://static.wixstatic.com/media/14d24d_5a4c263f08b54acb93ed5cbb59d4fd5f~mv2.png">
                     <source src="https://video.wixstatic.com/video/6138bf_64c3fef806ce48259adf32a138eaf3dd/720p/mp4/file.mp4" type="video/mp4">
-                    <!--Optional fallback for older browsers-->
                     Your browser does not support the video tag.
                     </video>
                 </div>
             </div>
             <div class="hero-right">
-                <h3>The Grand Fund since 2023</h3>
+                <h3>The Grand Fund since 2023</h3> 
+                <img src="https://static.wixstatic.com/media/6138bf_1b90233dcc2d4ff6a0bed62aff56a444~mv2.jpg" alt="Grandparents with grandchildren" class="hero-main-img">
                 <p>We provide direct financial assistance, expert resources, and community to grandparents raising grandchildren because every grandparent who steps up for a child deserves the support to see it through.</p>
                 <div class="progress-container">
                     <div class="progress-bar-bg">
@@ -671,6 +689,7 @@
             </div>
             <div class="footer-grid">
                 <div class="footer-fund-box">
+                    <img src="https://static.wixstatic.com/media/6138bf_f1a9b96ef8794e85adf4bcfe85eaea9b~mv2.png/v1/fill/w_198,h_168,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Grand%20Life%20logo.png" alt="It's A Grand Life Logo" class="footer-logo-img">
                     <strong>Grand Fund</strong>
                     <p>Make a difference! Please contribute to our Grand Fund that assists families in need.</p>
                     <button class="btn-primary" style="padding: 8px 16px; font-size: 13px;">Donate</button>
